@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>System - FlexExt Cookie Consent</name>
+    <author>FlexExt</author>
+    <creationDate>2026-11</creationDate>
+    <copyright>(C) 2026 FlexExt. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>contact@flexext.dev</authorEmail>
+    <authorUrl>https://flexext.dev</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_FLEXEXT_COOKIECONSENT_XML_DESC</description>
+    <namespace path="src">FlexExt\Plugin\System\FlexextCookieConsent</namespace>
+
+    <files>
+        <folder plugin="flexext_cookieconsent">services</folder>
+        <folder>src</folder>
+        <folder>field</folder>
+        <folder>language</folder>
+        <filename>LICENSE.txt</filename>
+        <filename>README.md</filename>
+    </files>
+
+    <media destination="plg_system_flexext_cookieconsent" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_system_flexext_cookieconsent.ini</language>
+        <language tag="en-GB">en-GB/plg_system_flexext_cookieconsent.sys.ini</language>
+        <language tag="pl-PL">pl-PL/plg_system_flexext_cookieconsent.ini</language>
+        <language tag="pl-PL">pl-PL/plg_system_flexext_cookieconsent.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="System - FlexExt Cookie Consent Updates">https://flexext.dev/updates/plg_system_flexext_cookieconsent.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params" addfieldpath="/plugins/system/flexext_cookieconsent/field">
+            <fieldset name="dashboard" label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_TAB_DASHBOARD">
+                <field
+                    name="dashboard_view"
+                    type="cookieconsentdashboard"
+                    label=""
+                    hiddenLabel="true"
+                />
+            </fieldset>
+
+            <fieldset name="general" label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_TAB_GENERAL">
+                <field
+                    name="banner_layout"
+                    type="list"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_LAYOUT"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_LAYOUT_DESC"
+                    default="bar"
+                >
+                    <option value="bar">PLG_SYSTEM_FLEXEXT_COOKIECONSENT_LAYOUT_BAR</option>
+                    <option value="card">PLG_SYSTEM_FLEXEXT_COOKIECONSENT_LAYOUT_CARD</option>
+                </field>
+
+                <field
+                    name="theme_mode"
+                    type="list"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_THEME"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_THEME_DESC"
+                    default="auto"
+                >
+                    <option value="auto">PLG_SYSTEM_FLEXEXT_COOKIECONSENT_THEME_AUTO</option>
+                    <option value="light">PLG_SYSTEM_FLEXEXT_COOKIECONSENT_THEME_LIGHT</option>
+                    <option value="dark">PLG_SYSTEM_FLEXEXT_COOKIECONSENT_THEME_DARK</option>
+                </field>
+
+                <field
+                    name="enable_gcm"
+                    type="radio"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_ENABLE_GCM"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_ENABLE_GCM_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="show_reopen_badge"
+                    type="radio"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_REOPEN_BADGE"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_REOPEN_BADGE_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="cookie_days"
+                    type="number"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_COOKIE_DAYS"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_COOKIE_DAYS_DESC"
+                    default="180"
+                    min="1"
+                    max="365"
+                />
+
+                <field
+                    name="privacy_url"
+                    type="text"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_PRIVACY_URL"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_PRIVACY_URL_DESC"
+                    default="/privacy-policy"
+                />
+            </fieldset>
+
+            <fieldset name="texts" label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_TAB_TEXTS">
+                <field
+                    name="banner_title"
+                    type="text"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_BANNER_TITLE"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_BANNER_TITLE_DESC"
+                    default=""
+                />
+                <field
+                    name="banner_message"
+                    type="textarea"
+                    label="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_BANNER_MESSAGE"
+                    description="PLG_SYSTEM_FLEXEXT_COOKIECONSENT_BANNER_MESSAGE_DESC"
+                    rows="3"
+                    default=""
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

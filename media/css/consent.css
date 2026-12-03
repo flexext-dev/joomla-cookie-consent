@@ -1,0 +1,341 @@
+/* FlexExt Cookie Consent — WCAG 2.2 AA Light & Dark Contrast Stylesheet */
+.flx-cc-root {
+  --flx-cc-bg: #ffffff;
+  --flx-cc-surface: #f1f5f9;
+  --flx-cc-fg: #0f172a;
+  --flx-cc-muted: #334155;
+  --flx-cc-border: #94a3b8;
+  --flx-cc-primary-bg: #0c4a6e;
+  --flx-cc-primary-fg: #ffffff;
+  --flx-cc-primary-hover: #075985;
+  --flx-cc-sec-bg: #e2e8f0;
+  --flx-cc-sec-fg: #0f172a;
+  --flx-cc-sec-hover: #cbd5e1;
+  --flx-cc-link: #0369a1;
+  --flx-cc-focus: #0284c7;
+  --flx-cc-ok-bg: #dcfce7;
+  --flx-cc-ok-fg: #14532d;
+  --flx-cc-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.flx-cc-root.flx-cc-theme-dark {
+  --flx-cc-bg: #0f172a;
+  --flx-cc-surface: #1e293b;
+  --flx-cc-fg: #f8fafc;
+  --flx-cc-muted: #cbd5e1;
+  --flx-cc-border: #64748b;
+  --flx-cc-primary-bg: #38bdf8;
+  --flx-cc-primary-fg: #082f49;
+  --flx-cc-primary-hover: #7dd3fc;
+  --flx-cc-sec-bg: #334155;
+  --flx-cc-sec-fg: #f8fafc;
+  --flx-cc-sec-hover: #475569;
+  --flx-cc-link: #7dd3fc;
+  --flx-cc-focus: #38bdf8;
+  --flx-cc-ok-bg: #052e16;
+  --flx-cc-ok-fg: #86efac;
+  --flx-cc-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  .flx-cc-root.flx-cc-theme-auto {
+    --flx-cc-bg: #0f172a;
+    --flx-cc-surface: #1e293b;
+    --flx-cc-fg: #f8fafc;
+    --flx-cc-muted: #cbd5e1;
+    --flx-cc-border: #64748b;
+    --flx-cc-primary-bg: #38bdf8;
+    --flx-cc-primary-fg: #082f49;
+    --flx-cc-primary-hover: #7dd3fc;
+    --flx-cc-sec-bg: #334155;
+    --flx-cc-sec-fg: #f8fafc;
+    --flx-cc-sec-hover: #475569;
+    --flx-cc-link: #7dd3fc;
+    --flx-cc-focus: #38bdf8;
+    --flx-cc-ok-bg: #052e16;
+    --flx-cc-ok-fg: #86efac;
+    --flx-cc-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+  }
+}
+
+[data-bs-theme="dark"] .flx-cc-root.flx-cc-theme-auto,
+html.dark .flx-cc-root.flx-cc-theme-auto,
+body.dark .flx-cc-root.flx-cc-theme-auto {
+  --flx-cc-bg: #0f172a;
+  --flx-cc-surface: #1e293b;
+  --flx-cc-fg: #f8fafc;
+  --flx-cc-muted: #cbd5e1;
+  --flx-cc-border: #64748b;
+  --flx-cc-primary-bg: #38bdf8;
+  --flx-cc-primary-fg: #082f49;
+  --flx-cc-primary-hover: #7dd3fc;
+  --flx-cc-sec-bg: #334155;
+  --flx-cc-sec-fg: #f8fafc;
+  --flx-cc-sec-hover: #475569;
+  --flx-cc-link: #7dd3fc;
+  --flx-cc-focus: #38bdf8;
+  --flx-cc-ok-bg: #052e16;
+  --flx-cc-ok-fg: #86efac;
+  --flx-cc-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+}
+
+.flx-cc-banner[hidden],
+.flx-cc-backdrop[hidden],
+.flx-cc-reopen[hidden] {
+  display: none !important;
+}
+
+.flx-cc-banner {
+  position: fixed;
+  z-index: 2147483000;
+  background: var(--flx-cc-bg);
+  color: var(--flx-cc-fg);
+  border: 1px solid var(--flx-cc-border);
+  box-shadow: var(--flx-cc-shadow);
+  box-sizing: border-box;
+}
+
+.flx-cc-layout-bar {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  padding: 18px 24px;
+}
+
+.flx-cc-layout-card {
+  left: 20px;
+  bottom: 20px;
+  max-width: 440px;
+  width: calc(100% - 40px);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.flx-cc-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.flx-cc-layout-card .flx-cc-inner {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.flx-cc-copy {
+  flex: 1 1 320px;
+}
+
+.flx-cc-title {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--flx-cc-fg);
+}
+
+.flx-cc-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--flx-cc-muted);
+}
+
+.flx-cc-link {
+  color: var(--flx-cc-link);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.flx-cc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.flx-cc-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.flx-cc-btn:focus-visible,
+.flx-cc-close:focus-visible,
+.flx-cc-reopen:focus-visible,
+.flx-cc-link:focus-visible,
+.flx-cc-check:focus-visible {
+  outline: 3px solid var(--flx-cc-focus);
+  outline-offset: 2px;
+}
+
+.flx-cc-btn-primary {
+  background: var(--flx-cc-primary-bg);
+  color: var(--flx-cc-primary-fg);
+}
+
+.flx-cc-btn-primary:hover {
+  background: var(--flx-cc-primary-hover);
+}
+
+.flx-cc-btn-secondary {
+  background: var(--flx-cc-sec-bg);
+  color: var(--flx-cc-sec-fg);
+  border-color: var(--flx-cc-border);
+}
+
+.flx-cc-btn-secondary:hover {
+  background: var(--flx-cc-sec-hover);
+}
+
+.flx-cc-btn-ghost {
+  background: var(--flx-cc-bg);
+  color: var(--flx-cc-fg);
+  border-color: var(--flx-cc-border);
+}
+
+.flx-cc-btn-ghost:hover {
+  background: var(--flx-cc-surface);
+}
+
+.flx-cc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483010;
+  background: rgba(2, 6, 23, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.flx-cc-modal {
+  background: var(--flx-cc-bg);
+  color: var(--flx-cc-fg);
+  border: 1px solid var(--flx-cc-border);
+  border-radius: 14px;
+  box-shadow: var(--flx-cc-shadow);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.flx-cc-modal-head,
+.flx-cc-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.flx-cc-modal-head {
+  border-bottom: 1px solid var(--flx-cc-border);
+}
+
+.flx-cc-modal-foot {
+  border-top: 1px solid var(--flx-cc-border);
+  justify-content: flex-end;
+}
+
+.flx-cc-modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flx-cc-close {
+  background: var(--flx-cc-surface);
+  color: var(--flx-cc-fg);
+  border: 1px solid var(--flx-cc-border);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.flx-cc-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--flx-cc-surface);
+  border: 1px solid var(--flx-cc-border);
+  cursor: pointer;
+}
+
+.flx-cc-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flx-cc-row-text strong {
+  font-size: 14px;
+  color: var(--flx-cc-fg);
+}
+
+.flx-cc-row-text span {
+  font-size: 13px;
+  color: var(--flx-cc-muted);
+}
+
+.flx-cc-always {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--flx-cc-ok-bg);
+  color: var(--flx-cc-ok-fg);
+}
+
+.flx-cc-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--flx-cc-primary-bg);
+  cursor: pointer;
+}
+
+.flx-cc-reopen {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147482990;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--flx-cc-bg);
+  color: var(--flx-cc-fg);
+  border: 1px solid var(--flx-cc-border);
+  box-shadow: var(--flx-cc-shadow);
+  cursor: pointer;
+}
+
+.flx-cc-reopen:hover {
+  background: var(--flx-cc-surface);
+}
